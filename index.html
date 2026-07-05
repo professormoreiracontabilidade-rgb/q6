@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Treinamento Pesado - Ativo Contingente</title>
+  <style>
+    :root{
+      --primary:#b77900;
+      --primary-dark:#7a4f00;
+      --primary-light:#f5b841;
+      --bg:#fff8e6;
+      --card:#ffffff;
+      --text:#1f2937;
+      --muted:#6b7280;
+      --ok:#15803d;
+      --bad:#b91c1c;
+      --shadow:0 12px 30px rgba(122,79,0,.22);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Arial, Helvetica, sans-serif;
+      background:linear-gradient(180deg,var(--primary-dark),var(--primary),var(--bg));
+      color:var(--text);
+      min-height:100vh;
+    }
+    .app{max-width:520px;margin:0 auto;min-height:100vh;padding:16px;}
+    .top{
+      background:linear-gradient(135deg,var(--primary-dark),var(--primary));
+      color:#fff;
+      border-radius:22px;
+      padding:18px 16px;
+      box-shadow:var(--shadow);
+      text-align:center;
+      border:2px solid rgba(255,255,255,.35);
+    }
+    .top h1{font-size:24px;margin:0 0 6px;font-weight:900;letter-spacing:.5px;text-transform:uppercase;}
+    .top p{margin:3px 0;font-size:14px;font-weight:700;}
+    .screen{display:none;margin-top:16px;}
+    .screen.active{display:block;}
+    .card{
+      background:var(--card);
+      border-radius:22px;
+      padding:18px;
+      box-shadow:var(--shadow);
+      border:2px solid rgba(183,121,0,.25);
+      margin-bottom:14px;
+    }
+    .badge{
+      display:inline-block;
+      background:var(--primary-dark);
+      color:#fff;
+      padding:7px 12px;
+      border-radius:999px;
+      font-size:13px;
+      font-weight:900;
+      margin-bottom:10px;
+      text-transform:uppercase;
+    }
+    h2{font-size:22px;margin:6px 0 12px;color:var(--primary-dark);line-height:1.15;}
+    p, li{font-size:17px;line-height:1.45;}
+    .question{font-size:17px;line-height:1.45;font-weight:700;white-space:pre-line;}
+    .alts{margin-top:12px;display:grid;gap:10px;}
+    .alt{background:#fff3c4;border:2px solid #d69e2e;border-radius:15px;padding:12px;font-weight:800;font-size:16px;}
+    .answer{background:#dcfce7;border:2px solid var(--ok);color:#14532d;border-radius:18px;padding:14px;font-size:18px;font-weight:900;text-align:center;}
+    .formula{background:#111827;color:#fff;border-radius:16px;padding:14px;text-align:center;font-weight:900;font-size:19px;margin:12px 0;}
+    input{
+      width:100%;padding:15px;border-radius:15px;border:2px solid #d1d5db;font-size:17px;margin:8px 0 12px;font-weight:700;
+    }
+    label{font-weight:900;color:var(--primary-dark);font-size:15px;}
+    button{
+      border:0;border-radius:16px;padding:14px 16px;font-size:16px;font-weight:900;cursor:pointer;
+      background:linear-gradient(135deg,var(--primary-dark),var(--primary));color:#fff;box-shadow:0 8px 18px rgba(122,79,0,.28);
+      width:100%;margin:6px 0;
+    }
+    .nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;}
+    .nav .full{grid-column:1 / -1;}
+    .secondary{background:#374151;}
+    .danger{background:#991b1b;}
+    .mini{font-size:13px;color:var(--muted);text-align:center;font-weight:700;margin-top:10px;}
+    .step{border-left:6px solid var(--primary);background:#fffbeb;border-radius:14px;padding:12px;margin:10px 0;}
+    .wrong{color:var(--bad);font-weight:900}.right{color:var(--ok);font-weight:900}
+    table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;}
+    th,td{border:1px solid #d6a23a;padding:9px;text-align:left;} th{background:#f5b841;color:#111827;}
+    @media(max-width:390px){.top h1{font-size:21px} h2{font-size:20px} p,li,.question{font-size:16px}.alt{font-size:15px}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="top">
+      <h1>Treinamento Pesado</h1>
+      <p>Curso de Contabilidade Professor Moreira</p>
+      <p>WhatsApp: 61 98532-3574</p>
+    </div>
+
+    <section id="lock" class="screen active">
+      <div class="card">
+        <span class="badge">Leia!</span>
+        <h2>Comece...</h2>
+        <p>A maneira de começar é parar de falar e começar a fazer.</p>
+        <label>Nome do aluno</label>
+        <input id="nome" placeholder="Digite seu nome" autocomplete="name" />
+        <label>WhatsApp do aluno</label>
+        <input id="whats" placeholder="Ex.: 61999999999" inputmode="numeric" autocomplete="tel" />
+        <button onclick="liberar()">Enviar WhatsApp e Liberar Material</button>
+        <p class="mini">Assunto: Ativo Contingente - CPC 25</p>
+      </div>
+    </section>
+
+    <section id="s1" class="screen">
+      <div class="card">
+        <span class="badge">Questão</span>
+        <h2>Ativo Contingente</h2>
+        <div class="question">Em dezembro de 2025, uma entidade possuía um ativo contingente decorrente de processo judicial.
+
+Em 31/12/2025, a entrada de benefícios econômicos associada a esse ativo era considerada provável no longo prazo, e seu valor era material.
+
+Nessa situação, em 31/12/2025, o referido ativo contingente deve ser</div>
+        <div class="alts">
+          <div class="alt">(A) divulgado em notas explicativas.</div>
+          <div class="alt">(B) reconhecido como ativo circulante e ajustado a valor presente.</div>
+          <div class="alt">(C) reconhecido como ativo realizável a longo prazo e ajustado a valor presente.</div>
+          <div class="alt">(D) reconhecido como ativo circulante, sem necessidade de ser ajustado a valor presente.</div>
+          <div class="alt">(E) reconhecido como ativo realizável a longo prazo, sem necessidade de ser ajustado a valor presente.</div>
+        </div>
+      </div>
+      <div class="nav"><button class="secondary" onclick="prev()">◀ Voltar</button><button onclick="next()">Avançar ▶</button><button class="danger full" onclick="reiniciar()">Reiniciar</button></div>
+    </section>
+
+    <section id="s2" class="screen">
+      <div class="card">
+        <span class="badge">Resolução</span>
+        <h2>Regra principal</h2>
+        <div class="formula">Ativo contingente provável = divulga em nota explicativa</div>
+        <div class="step">
+          <p><strong>Ativo contingente não é reconhecido no Balanço Patrimonial.</strong></p>
+          <p>Mesmo sendo provável e material, ele não entra como ativo circulante nem como ativo realizável a longo prazo.</p>
+        </div>
+        <div class="step">
+          <p>Quando a entrada de benefícios econômicos é <strong>provável</strong>, a entidade deve fazer a <strong>divulgação em notas explicativas</strong>.</p>
+        </div>
+      </div>
+      <div class="nav"><button class="secondary" onclick="prev()">◀ Voltar</button><button onclick="next()">Avançar ▶</button><button class="danger full" onclick="reiniciar()">Reiniciar</button></div>
+    </section>
+
+    <section id="s3" class="screen">
+      <div class="card">
+        <span class="badge">Pegadinha FGV</span>
+        <h2>Não confunda!</h2>
+        <table>
+          <tr><th>Situação</th><th>Tratamento</th></tr>
+          <tr><td>Entrada provável</td><td>Divulga em notas explicativas</td></tr>
+          <tr><td>Entrada praticamente certa</td><td>Reconhece como ativo</td></tr>
+          <tr><td>Entrada apenas possível</td><td>Não reconhece; pode não divulgar</td></tr>
+        </table>
+        <p><span class="wrong">Erro comum:</span> marcar ativo realizável a longo prazo porque o recebimento é no longo prazo.</p>
+        <p><span class="right">Correto:</span> antes de pensar em prazo, veja se pode reconhecer. Ativo contingente provável não reconhece.</p>
+      </div>
+      <div class="nav"><button class="secondary" onclick="prev()">◀ Voltar</button><button onclick="next()">Avançar ▶</button><button class="danger full" onclick="reiniciar()">Reiniciar</button></div>
+    </section>
+
+    <section id="s4" class="screen">
+      <div class="card">
+        <span class="badge">Gabarito</span>
+        <h2>Resposta correta</h2>
+        <div class="answer">✅ Letra A<br>divulgado em notas explicativas.</div>
+        <p><strong>Resumo para decorar:</strong></p>
+        <p>Ativo contingente provável não entra no balanço. Ele deve ser divulgado em notas explicativas.</p>
+      </div>
+      <div class="nav"><button class="secondary" onclick="prev()">◀ Voltar</button><button onclick="show(1)">Refazer ▶</button><button class="danger full" onclick="reiniciar()">Reiniciar</button></div>
+    </section>
+  </div>
+
+  <script>
+    const screens=['lock','s1','s2','s3','s4'];
+    let current=localStorage.getItem('tp_ativo_contingente_liberado')==='sim' ? Number(localStorage.getItem('tp_ativo_contingente_tela')||1) : 0;
+    show(current);
+
+    function show(i){
+      if(i<0)i=0;if(i>4)i=4;
+      if(localStorage.getItem('tp_ativo_contingente_liberado')!=='sim' && i>0){i=0;}
+      current=i;
+      screens.forEach((id,idx)=>document.getElementById(id).classList.toggle('active',idx===i));
+      localStorage.setItem('tp_ativo_contingente_tela',String(i));
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+    function next(){show(current+1)}
+    function prev(){show(current-1)}
+    function reiniciar(){localStorage.removeItem('tp_ativo_contingente_tela');show(localStorage.getItem('tp_ativo_contingente_liberado')==='sim'?1:0)}
+    function liberar(){
+      const nome=document.getElementById('nome').value.trim();
+      const whats=document.getElementById('whats').value.trim();
+      if(!nome || !whats){alert('Preencha Nome e WhatsApp para liberar.');return;}
+      const texto='Professor Moreira, estou acessando o material Treinamento Pesado.\n\nAluno: '+nome+'\nWhatsApp: '+whats+'\nAssunto: Ativo Contingente - CPC 25';
+      const url='https://wa.me/5561985323574?text='+encodeURIComponent(texto);
+      window.open(url,'_blank');
+      localStorage.setItem('tp_ativo_contingente_liberado','sim');
+      localStorage.setItem('tp_ativo_contingente_nome',nome);
+      localStorage.setItem('tp_ativo_contingente_whats',whats);
+      show(1);
+    }
+  </script>
+</body>
+</html>
